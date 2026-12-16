@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodRescue | Zero Hunger</title>
+<style>
+:root{--green:#176b4a;--green2:#21865e;--mint:#e9f5ee;--ink:#17251e;--muted:#718078;--line:#e5ebe7;--bg:#f6f8f6;--white:#fff;--orange:#f2a64a;--red:#d95d5d;--shadow:0 8px 28px rgba(24,55,39,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input,select{font:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}.sidebar{width:248px;background:#123f2e;color:#fff;padding:25px 16px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;padding:2px 10px 30px}.brand-mark{width:38px;height:38px;border-radius:12px;background:#d9f2df;color:#176b4a;display:grid;place-items:center;font-size:21px}.brand strong{font-size:17px;letter-spacing:-.4px}.brand small{display:block;color:#a9c8b7;font-size:11px;margin-top:2px}
+.nav-label{font-size:10px;letter-spacing:1.5px;color:#91b5a1;padding:13px 12px 8px;font-weight:700}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c4d8cc;text-align:left;padding:11px 13px;border-radius:10px;font-size:13px;display:flex;align-items:center;gap:12px}.nav button .ico{width:18px;text-align:center;font-size:16px}.nav button.active,.nav button:hover{background:#245c43;color:#fff}.sidebar-bottom{margin-top:auto;padding:16px 12px;border-top:1px solid #2c6049;color:#a9c8b7;font-size:11px;line-height:1.6}
+.main{margin-left:248px;width:calc(100% - 248px);min-width:0}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}.crumb{font-size:13px;color:var(--muted)}.crumb b{color:var(--ink)}.top-right{display:flex;align-items:center;gap:15px}.date{font-size:12px;color:var(--muted)}.avatar{width:34px;height:34px;border-radius:50%;background:#dcefe3;color:var(--green);display:grid;place-items:center;font-weight:700;font-size:12px}
+.content{padding:30px 34px 45px;max-width:1500px;margin:auto}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--green2);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}.page-head h1{font-size:27px;letter-spacing:-.8px;margin:0 0 7px}.page-head p{margin:0;color:var(--muted);font-size:13px}.primary{border:0;background:var(--green);color:#fff;border-radius:9px;padding:11px 16px;font-weight:650;font-size:12px;box-shadow:0 5px 12px #176b4a20}.primary:hover{background:#10573b}.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 12px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 19px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center;font-size:16px}.stat-value{font-size:26px;font-weight:750;letter-spacing:-1px;margin:13px 0 3px}.stat-foot{font-size:11px;color:var(--muted)}.stat-foot span{color:var(--green2);font-weight:700}
+.grid-main{display:grid;grid-template-columns:1.55fr 1fr;gap:17px}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.panel-head h3{margin:0;font-size:14px}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.panel-body{padding:17px 19px}.food-mini{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eef1ef}.food-mini:last-child{border:0}.food-emoji{width:42px;height:42px;border-radius:11px;background:#f1f5ed;display:grid;place-items:center;font-size:22px}.food-info{flex:1;min-width:0}.food-info b{display:block;font-size:12px}.food-info small{color:var(--muted);font-size:10px}.price{font-size:12px;font-weight:700;text-align:right}.price small{display:block;color:var(--muted);font-weight:400;text-decoration:line-through;margin-top:3px}.badge{display:inline-flex;align-items:center;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:700;background:#e8f5ed;color:#21784e}.badge.warn{background:#fff3df;color:#a56b17}.badge.danger{background:#fdeaea;color:#b64747}.badge.gray{background:#eef1ef;color:#64716a}
+.activity{display:grid;gap:14px}.activity-row{display:flex;gap:10px;align-items:flex-start}.activity-dot{width:8px;height:8px;border-radius:50%;background:#50a77b;margin:5px 0 0 2px;box-shadow:0 0 0 4px #eaf5ee}.activity-row b{font-size:11px;display:block}.activity-row small{font-size:10px;color:var(--muted)}
+.section{margin-top:18px}.section .panel{margin-top:0}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:8px;padding:9px 11px;min-width:210px;font-size:12px;outline:none;background:#fff}.search:focus,input:focus,select:focus{border-color:#68a986;box-shadow:0 0 0 3px #e7f4eb}
+table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#7b8981;font-size:10px;text-transform:uppercase;letter-spacing:.6px;background:#fbfcfb;padding:12px 16px;font-weight:700}td{padding:13px 16px;border-top:1px solid #edf0ee;vertical-align:middle}td strong{font-size:12px}td small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.table-wrap{overflow-x:auto}.empty{text-align:center;color:var(--muted);padding:35px;font-size:13px}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.food-card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}.food-art{height:125px;background:linear-gradient(135deg,#eaf4e9,#f7f3e7);display:grid;place-items:center;font-size:52px;position:relative}.food-art .badge{position:absolute;top:12px;right:12px}.food-card-body{padding:15px}.food-card-body h3{font-size:14px;margin:0 0 5px}.food-card-body p{font-size:11px;color:var(--muted);margin:0 0 13px}.food-card-bottom{display:flex;align-items:center;justify-content:space-between}.food-card-bottom b{font-size:16px}.food-card-bottom del{font-size:10px;color:var(--muted);margin-left:5px}.food-card-bottom button{font-size:11px;padding:8px 10px}
+.modal-backdrop{position:fixed;inset:0;background:#10271db0;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{background:#fff;border-radius:15px;width:min(480px,100%);padding:22px;box-shadow:0 20px 60px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:17px;margin:0}.close{border:0;background:#f1f4f1;border-radius:8px;width:30px;height:30px;font-size:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#5e6c63;font-weight:650}.field input,.field select{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px;min-width:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.toast{position:fixed;bottom:22px;right:22px;background:#173f2e;color:#fff;padding:12px 17px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;z-index:30}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none;border:0;background:none;font-size:21px}.muted{color:var(--muted)}.hide{display:none!important}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.food-grid{grid-template-columns:repeat(2,1fr)}.grid-main{grid-template-columns:1fr}}
+@media(max-width:700px){.sidebar{transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0;width:100%}.topbar{padding:0 17px;height:62px}.content{padding:23px 16px}.page-head h1{font-size:23px}.date{display:none}.mobile-menu{display:block}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.food-grid{grid-template-columns:1fr}.page-head{align-items:center}.page-head .primary{padding:10px;font-size:11px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">♧</div><div><strong>FoodRescue</strong><small>SDG 2 · ZERO HUNGER</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button data-page="food"><span class="ico">🥗</span>Food marketplace</button>
+    <button data-page="orders"><span class="ico">▤</span>Orders</button>
+    <button data-page="payments"><span class="ico">▣</span>Payments</button>
+  </nav>
+  <div class="nav-label">MANAGEMENT</div>
+  <nav class="nav">
+    <button data-page="customers"><span class="ico">♙</span>Customers</button>
+    <button data-page="vendors"><span class="ico">⌂</span>Vendors</button>
+    <button data-page="categories"><span class="ico">▧</span>Categories</button>
+  </nav>
+  <div class="sidebar-bottom">FoodRescue Admin Panel<br>Helping good food find a good home.<br><span style="color:#d9f2df">● Demo environment</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace / <b id="crumb">Dashboard</b></div></div><div class="top-right"><span class="date" id="today"></span><div class="avatar">AD</div></div></header>
+<div class="content" id="content"></div>
+</main>
+</div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add item</h2><button class="close" id="closeModal">×</button></div><form id="modalForm"><div class="form-grid" id="modalFields"></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save record</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const db = {
+ customers:[
+  {id:1,name:'Andi Wijaya',email:'andi@gmail.com',phone:'081234567801',address:'Malang'},
+  {id:2,name:'Budi Santoso',email:'budi@gmail.com',phone:'081234567802',address:'Surabaya'},
+  {id:3,name:'Citra Lestari',email:'citra@gmail.com',phone:'081234567803',address:'Malang'}],
+ vendors:[
+  {id:1,name:'Secukupnya Malang',email:'Belum tersedia',phone:'Belum tersedia',address:'Malang, Jawa Timur'}],
+ categories:[
+  {id:1,name:'Main Course',description:'Makanan utama'},
+  {id:2,name:'Snack',description:'Makanan ringan'},
+  {id:3,name:'Dessert',description:'Makanan penutup'}],
+ foods:[
+  {id:1,vendorId:1,categoryId:1,name:'Chicken Rice Bowl',description:'Nasi ayam surplus',original:30000,discount:18000,stock:10,expiry:'2026-10-10T20:00',status:'Available',emoji:'🍱'},
+  {id:2,vendorId:1,categoryId:2,name:'Sandwich',description:'Sandwich surplus',original:20000,discount:10000,stock:8,expiry:'2026-10-10T19:00',status:'Available',emoji:'🥪'},
+  {id:3,vendorId:1,categoryId:3,name:'Chocolate Cake',description:'Potongan kue coklat',original:25000,discount:15000,stock:5,expiry:'2026-10-11T18:00',status:'Available',emoji:'🍰'}],
+ orders:[
+  {id:1,customerId:1,date:'2026-10-07T10:00',total:36000,status:'Paid',pickup:'2026-10-07T18:00'},
+  {id:2,customerId:2,date:'2026-10-07T11:00',total:20000,status:'Paid',pickup:'2026-10-07T19:00'},
+  {id:3,customerId:3,date:'2026-10-07T12:00',total:30000,status:'Ready',pickup:'2026-10-07T20:00'}],
+ details:[
+  {id:1,orderId:1,foodId:1,quantity:2,subtotal:36000},
+  {id:2,orderId:2,foodId:2,quantity:2,subtotal:20000},
+  {id:3,orderId:3,foodId:3,quantity:2,subtotal:30000}],
+ payments:[
+  {id:1,orderId:1,date:'2026-10-07T10:05',method:'QRIS',amount:36000,status:'Paid'},
+  {id:2,orderId:2,date:'2026-10-07T11:05',method:'E-Wallet',amount:20000,status:'Paid'},
+  {id:3,orderId:3,date:'2026-10-07T12:05',method:'Bank Transfer',amount:30000,status:'Paid'}]
+};
+const money=n=>'Rp '+Number(n).toLocaleString('id-ID');
+const fmt=d=>d?new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}):'—';
+const nameOf=(arr,id,key='name')=>arr.find(x=>x.id==id)?.[key]||'Unknown';
+const statusBadge=s=>`<span class="badge ${s==='Expired'||s==='Cancelled'?'danger':s==='Pending'?'warn':s==='Ready'?'gray':''}">${s}</span>`;
+const content=document.getElementById('content');
+let current='dashboard';
+function setPage(page){current=page;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=({dashboard:'Dashboard',food:'Food marketplace',orders:'Orders',payments:'Payments',customers:'Customers',vendors:'Vendors',categories:'Categories'})[page];document.getElementById('sidebar').classList.remove('open');render();}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)setPage(b.dataset.page)});
+document.querySelectorAll('.nav [data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+function pageHead(kicker,title,desc,action=''){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div>${action}</div>`}
+function stat(label,value,icon,foot){return `<div class="stat"><div class="stat-top">${label}<span class="stat-icon">${icon}</span></div><div class="stat-value">${value}</div><div class="stat-foot">${foot}</div></div>`}
+function renderDashboard(){
+ const revenue=db.payments.filter(p=>p.status==='Paid').reduce((s,p)=>s+p.amount,0);
+ return pageHead('OVERVIEW','Good morning, Admin 👋','Here is what is happening across your food rescue platform.')+
+ `<div class="stats">${stat('Total customers',db.customers.length,'♙','Registered platform users')}${stat('Active vendors',db.vendors.length,'⌂','Food partners')}${stat('Food listings',db.foods.length,'🥗','Surplus food records')}${stat('Paid revenue',money(revenue),'↗','From recorded payments')}</div>
+ <div class="grid-main"><section class="panel"><div class="panel-head"><div><h3>Recent food listings</h3><p>Surplus food shared by your vendors</p></div><button class="secondary" onclick="setPage('food')">View marketplace →</button></div><div class="panel-body">${db.foods.slice(0,4).map(f=>`<div class="food-mini"><div class="food-emoji">${f.emoji||'🍽️'}</div><div class="food-info"><b>${f.name}</b><small>${nameOf(db.vendors,f.vendorId)} · ${f.stock} portions left</small></div><div class="price">${money(f.discount)}<small>${money(f.original)}</small></div></div>`).join('')||'<div class="empty">No food listings yet.</div>'}</div></section>
+ <section class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p>Latest platform transactions</p></div></div><div class="panel-body activity">${db.orders.slice(-4).reverse().map(o=>`<div class="activity-row"><span class="activity-dot"></span><div><b>Order #${o.id} · ${nameOf(db.customers,o.customerId)}</b><small>${money(o.total)} · ${o.status} · ${fmt(o.date)}</small></div></div>`).join('')||'<div class="empty">No activity yet.</div>'}</div></section></div>
+ <section class="section panel"><div class="panel-head"><div><h3>Latest orders</h3><p>Monitor order progress and collection</p></div><button class="secondary" onclick="setPage('orders')">All orders →</button></div>${ordersTable(db.orders.slice(-5).reverse())}</section>`;
+}
+function ordersTable(rows){return `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Order date</th><th>Total</th><th>Status</th><th>Pickup</th></tr></thead><tbody>${rows.map(o=>`<tr><td><strong>#${o.id}</strong></td><td>${nameOf(db.customers,o.customerId)}</td><td>${fmt(o.date)}</td><td><strong>${money(o.total)}</strong></td><td>${statusBadge(o.status)}</td><td>${fmt(o.pickup)}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">No orders found.</td></tr>'}</tbody></table></div>`}
+function renderFood(){return pageHead('MARKETPLACE','Food marketplace','Manage surplus food listings and discounted prices.','<button class="primary" onclick="openAdd(\'food\')">＋ Add food listing</button>')+`<div class="toolbar" style="margin-bottom:16px"><input class="search" id="searchFood" placeholder="Search food or vendor..." oninput="filterFood()"><select class="search" id="categoryFilter" onchange="filterFood()"><option value="">All categories</option>${db.categories.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div><div class="food-grid" id="foodGrid">${foodCards(db.foods)}</div>`}
+function foodCards(rows){return rows.map(f=>`<article class="food-card"><div class="food-art">${f.emoji||'🍽️'}${statusBadge(f.status)}</div><div class="food-card-body"><h3>${f.name}</h3><p>${nameOf(db.vendors,f.vendorId)} · ${nameOf(db.categories,f.categoryId,'name')}</p><p>${f.description||''}</p><div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:13px"><span>Stock: <b>${f.stock}</b></span><span>Expiry: ${new Date(f.expiry).toLocaleDateString('id-ID')}</span></div><div class="food-card-bottom"><div><b>${money(f.discount)}</b><del>${money(f.original)}</del></div><button class="secondary" onclick="editFood(${f.id})">Edit listing</button></div></div></article>`).join('')||'<div class="empty">No food listings match your search.</div>'}
+function filterFood(){const q=document.getElementById('searchFood').value.toLowerCase(),c=document.getElementById('categoryFilter').value;document.getElementById('foodGrid').innerHTML=foodCards(db.foods.filter(f=>(f.name.toLowerCase().includes(q)||nameOf(db.vendors,f.vendorId).toLowerCase().includes(q))&&(!c||f.categoryId==c)))}
+function genericTable(title,desc,headers,rows,addButton=''){return pageHead('MANAGEMENT',title,desc,addButton)+`<section class="panel"><div class="panel-head"><div><h3>${title} records</h3><p>${rows.length} records in this demo database</p></div><input class="search" placeholder="Search records..." oninput="searchTable(this)"></div><div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')||`<tr><td colspan="${headers.length}" class="empty">No records found.</td></tr>`}</tbody></table></div></section>`}
+function render(){
+ if(current==='dashboard')content.innerHTML=renderDashboard();
+ if(current==='food')content.innerHTML=renderFood();
+ if(current==='orders')content.innerHTML=genericTable('Orders','Review customer orders, totals, and pickup schedules.',['Order ID','Customer','Order date','Total amount','Status','Pickup time'],db.orders.map(o=>`<tr><td><strong>#${o.id}</strong></td><td>${nameOf(db.customers,o.customerId)}</td><td>${fmt(o.date)}</td><td>${money(o.total)}</td><td>${statusBadge(o.status)}</td><td>${fmt(o.pickup)}</td></tr>`));
+ if(current==='payments')content.innerHTML=genericTable('Payments','Track payment records linked to customer orders.',['Payment ID','Order ID','Payment date','Method','Amount','Payment status'],db.payments.map(p=>`<tr><td><strong>#${p.id}</strong></td><td>#${p.orderId}</td><td>${fmt(p.date)}</td><td>${p.method}</td><td><strong>${money(p.amount)}</strong></td><td>${statusBadge(p.status)}</td></tr>`));
+ if(current==='customers')content.innerHTML=genericTable('Customers','People using FoodRescue to find affordable surplus food.',['Customer ID','Customer name','Email','Phone','Address'],db.customers.map(c=>`<tr><td>#${c.id}</td><td><strong>${c.name}</strong></td><td>${c.email}</td><td>${c.phone||'—'}</td><td>${c.address||'—'}</td></tr>`));
+ if(current==='vendors')content.innerHTML=genericTable('Vendors','Restaurants and food businesses contributing surplus food.',['Vendor ID','Vendor name','Email','Phone','Address'],db.vendors.map(v=>`<tr><td>#${v.id}</td><td><strong>${v.name}</strong></td><td>${v.email}</td><td>${v.phone||'—'}</td><td>${v.address||'—'}</td></tr>`));
+ if(current==='categories')content.innerHTML=genericTable('Categories','Food classification used by marketplace listings.',['Category ID','Category name','Description','Food listings'],db.categories.map(c=>`<tr><td>#${c.id}</td><td><strong>${c.name}</strong></td><td>${c.description||'—'}</td><td>${db.foods.filter(f=>f.categoryId===c.id).length}</td></tr>`),'<button class="primary" onclick="openAdd(\'category\')">＋ Add category</button>');
+}
+function searchTable(input){const q=input.value.toLowerCase(),table=input.closest('.panel').querySelector('tbody');[...table.rows].forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
+const backdrop=document.getElementById('modalBackdrop'),fields=document.getElementById('modalFields'),form=document.getElementById('modalForm');let modalType='food',editingId=null;
+function field(label,name,type='text',value='',opts=null,full=false){return `<div class="field ${full?'full':''}"><label>${label}</label>${opts?`<select name="${name}" required>${opts.map(o=>`<option value="${o.value}" ${o.value==value?'selected':''}>${o.label}</option>`).join('')}</select>`:`<input name="${name}" type="${type}" value="${value}" ${type==='number'?'min="0"':''} required>`}</div>`}
+function openAdd(type){modalType=type;editingId=null;document.getElementById('modalTitle').textContent=type==='food'?'Add food listing':'Add category';fields.innerHTML=type==='food'?foodFields():categoryFields();backdrop.classList.add('show')}
+function foodFields(f={}){return field('Food name','name','text',f.name||'')+field('Vendor','vendorId','text',f.vendorId||1,db.vendors.map(v=>({value:v.id,label:v.name})))+field('Category','categoryId','text',f.categoryId||1,db.categories.map(c=>({value:c.id,label:c.name})))+field('Original price (Rp)','original','number',f.original||'')+field('Discount price (Rp)','discount','number',f.discount||'')+field('Stock','stock','number',f.stock??'')+field('Expiry date','expiry','datetime-local',f.expiry||'2026-12-20T18:00')+field('Status','status','text',f.status||'Available')+field('Description','description','text',f.description||'',null,true)}
+function categoryFields(c={}){return field('Category name','name','text',c.name||'')+field('Description','description','text',c.description||'',null,true)}
+function editFood(id){const f=db.foods.find(x=>x.id===id);modalType='food';editingId=id;document.getElementById('modalTitle').textContent='Edit food listing';fields.innerHTML=foodFields(f);backdrop.classList.add('show')}
+function closeModal(){backdrop.classList.remove('show')}document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal()});
+form.addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(form).entries());if(modalType==='food'){const f={id:editingId||Math.max(0,...db.foods.map(x=>x.id))+1,...d,vendorId:+d.vendorId,categoryId:+d.categoryId,original:+d.original,discount:+d.discount,stock:+d.stock,emoji:editingId?db.foods.find(x=>x.id===editingId).emoji:'🍽️'};if(f.discount>f.original){toast('Discount price cannot exceed original price.');return}if(editingId)db.foods=db.foods.map(x=>x.id===editingId?f:x);else db.foods.push(f)}else{if(db.categories.some(c=>c.name.toLowerCase()===d.name.toLowerCase())){toast('Category already exists.');return}db.categories.push({id:Math.max(0,...db.categories.map(x=>x.id))+1,...d})}closeModal();render();toast('Record saved successfully.')});
+render();
+</script>
+</body>
+</html>
